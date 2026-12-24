@@ -436,6 +436,14 @@ dialog.modal[open]{animation:popIn var(--dur) var(--ease)}
 .sticky-actions{position:sticky;bottom:0;background:var(--c-bg);border-top:1px solid var(--c-border);box-shadow:0 -8px 16px -12px rgba(15,23,42,.25);padding:var(--sp-3) 0;margin-top:var(--sp-4);z-index:5}
 @media (max-width:640px){.sticky-actions .btn-lg{padding:12px 16px;font-size:var(--fs-sm)}.sticky-actions{padding-right:72px}}
 
+/* ===== CSS: Giao diện gọn ===== */
+.breadcrumbs{display:none}
+.file-pill>svg{width:24px;height:24px;flex-shrink:0}
+summary{cursor:pointer}
+details.fold{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-md);padding:var(--sp-4);margin-bottom:var(--sp-4)}
+details.fold>summary{font-weight:600}
+details.fold[open]>summary{margin-bottom:var(--sp-3)}
+
 /* ===== CSS: Chuyển động ===== */
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
@@ -519,9 +527,6 @@ dialog.modal[open]{animation:popIn var(--dur) var(--ease)}
         <li><a href="#/upload" data-nav="upload" data-i18n="nav.analyze">Phân tích CV</a></li>
         <li><a href="#/jobs" data-nav="jobs" data-i18n="nav.jobs">Việc làm</a></li>
         <li><a href="#/saved" data-nav="saved" data-i18n="nav.saved">Đã lưu</a></li>
-        <li><a href="#/history" data-nav="history" data-i18n="nav.history">Lịch sử</a></li>
-        <li><a href="#/my-data" data-nav="my-data" data-i18n="nav.mydata">Dữ liệu của tôi</a></li>
-        <li><a href="#/about" data-nav="about" data-i18n="nav.about">Giải trình</a></li>
       </ul>
     </nav>
     <div class="header-tools">
@@ -545,7 +550,7 @@ dialog.modal[open]{animation:popIn var(--dur) var(--ease)}
     <div class="container hero-grid">
       <div>
         <span class="eyebrow"><svg class="inline-ico"><use href="#i-spark"/></svg><span data-i18n="home.eyebrow">AI phân tích CV · bảo vệ quyền riêng tư</span></span>
-        <h1 id="h-home" tabindex="-1"><span data-i18n="home.title1">Hiểu CV của bạn thiếu gì</span> <span class="hl" data-i18n="home.title2">trước khi nhà tuyển dụng thấy</span></h1>
+        <h1 id="h-home" tabindex="-1"><span data-i18n="home.title1">Tải CV lên, biết ngay</span> <span class="hl" data-i18n="home.title2">cần sửa gì và hợp việc nào</span></h1>
         <p class="lead" data-i18n="home.lead">CVSIGHT chấm điểm CV theo rubric của từng ngành, chỉ ra điểm tốt và việc nên sửa trước tiên, rồi gợi ý việc làm phù hợp. Thông tin cá nhân được che ngay trên máy bạn.</p>
         <div class="btn-group">
           <a class="btn btn-primary btn-lg" href="#/upload" data-i18n="home.ctaMain">Phân tích CV của tôi</a>
@@ -635,8 +640,9 @@ dialog.modal[open]{animation:popIn var(--dur) var(--ease)}
   </div>
 
   <div class="container section">
+   <details class="fold"><summary data-i18n="home.tipsTitle">Mẹo viết CV</summary>
     <div class="section-head">
-      <h2 id="tipsTitle" data-i18n="home.tipsTitle">Mẹo viết CV</h2>
+      <h2 id="tipsTitle" class="sr-only" data-i18n="home.tipsTitle">Mẹo viết CV</h2>
       <p data-i18n="home.tipsSub">Những nguyên tắc chung giúp CV rõ ràng hơn. Dùng nút hoặc phím mũi tên để xem.</p>
     </div>
     <div class="carousel" id="tipsCarousel" role="region" aria-roledescription="carousel" aria-labelledby="tipsTitle">
@@ -647,9 +653,7 @@ dialog.modal[open]{animation:popIn var(--dur) var(--ease)}
         <button type="button" class="icon-btn" id="tipNext" aria-label="Mẹo sau" data-i18n-aria="tips.next"><svg><use href="#i-right"/></svg></button>
       </div>
     </div>
-    <div class="center mt-6">
-      <a class="btn btn-primary btn-lg" href="#/upload" data-i18n="home.ctaMain">Phân tích CV của tôi</a>
-    </div>
+   </details>
   </div>
 </section>
 
@@ -663,43 +667,6 @@ dialog.modal[open]{animation:popIn var(--dur) var(--ease)}
     </div>
 
     <form id="uploadForm" novalidate>
-      <fieldset class="card card-flat" id="consentBox">
-        <legend data-i18n="consent.legend">Đồng thuận phân tích CV (bắt buộc)</legend>
-        <ul class="small muted">
-          <li data-i18n="consent.purpose">Mục đích: chấm điểm CV và gợi ý cải thiện, việc làm tham khảo.</li>
-          <li data-i18n="consent.voluntary">Tự nguyện: bạn có thể dừng bất cứ lúc nào.</li>
-          <li data-i18n="consent.mask">Thông tin cá nhân được che ngay trên máy trước khi gửi cho AI.</li>
-          <li data-i18n="consent.delete">Bạn có quyền xóa dữ liệu trên thiết bị và dữ liệu đã lưu (nếu có).</li>
-        </ul>
-        <label class="check"><input type="checkbox" id="consentAnalyze" aria-describedby="consentErr"><span data-i18n="consent.label">Tôi đã đọc và đồng ý cho CVSIGHT phân tích CV đã ẩn danh của tôi.</span></label>
-        <div class="field-error" id="consentErr" aria-live="polite"></div>
-      </fieldset>
-
-      <fieldset class="card card-flat">
-        <legend data-i18n="up.targetLegend">Mục tiêu của bạn</legend>
-        <div class="form-grid cols-2">
-          <div class="field">
-            <label for="industrySel" data-i18n="up.industry">Ngành</label>
-            <select id="industrySel" class="select"></select>
-            <span class="hint" data-i18n="up.industryHint">Chưa chắc? Chọn "Để AI tự nhận diện".</span>
-          </div>
-          <div class="field">
-            <label for="targetRole" data-i18n="up.role">Vị trí mục tiêu (tùy chọn)</label>
-            <input id="targetRole" class="input" maxlength="80" autocomplete="off" data-i18n-placeholder="up.rolePh" placeholder="VD: Thực tập sinh Marketing">
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset class="card card-flat">
-        <legend data-i18n="up.piiLegend">Giúp che thông tin chính xác hơn (tùy chọn)</legend>
-        <p class="hint" data-i18n="up.piiHint">Các ô này CHỈ dùng trên máy bạn để tìm và che đúng thông tin của bạn. Chúng không bao giờ được gửi đi hay lưu lại.</p>
-        <div class="form-grid cols-3">
-          <div class="field"><label for="piiName" data-i18n="up.piiName">Họ tên của bạn</label><input id="piiName" class="input" autocomplete="off" maxlength="80"></div>
-          <div class="field"><label for="piiEmail" data-i18n="up.piiEmail">Email</label><input id="piiEmail" class="input" type="email" autocomplete="off" maxlength="120" aria-describedby="piiEmailErr"><span class="field-error" id="piiEmailErr" aria-live="polite"></span></div>
-          <div class="field"><label for="piiPhone" data-i18n="up.piiPhone">Số điện thoại</label><input id="piiPhone" class="input" type="tel" inputmode="tel" autocomplete="off" maxlength="20" aria-describedby="piiPhoneErr"><span class="field-error" id="piiPhoneErr" aria-live="polite"></span></div>
-        </div>
-      </fieldset>
-
       <div class="card card-flat">
         <div class="tabs" role="tablist" aria-label="Cách nhập CV" data-i18n-aria="up.tabsLabel">
           <button type="button" class="tab" role="tab" id="tabFile" aria-controls="panelFile" aria-selected="true" data-i18n="up.tabFile">Tải file / Chụp ảnh</button>
@@ -728,10 +695,49 @@ dialog.modal[open]{animation:popIn var(--dur) var(--ease)}
             <span class="field-error" id="pasteErr" aria-live="polite"></span>
           </div>
         </div>
-        <hr>
-        <p class="label mb-2" data-i18n="up.samplesTitle">Hoặc thử nhanh với CV mẫu (tổng hợp, không phải người thật):</p>
-        <div class="sample-list" id="sampleList"></div>
+        <details class="mt-3"><summary class="small" data-i18n="up.samplesTitle">Hoặc thử nhanh với CV mẫu (tổng hợp, không phải người thật):</summary>
+        <div class="sample-list mt-2" id="sampleList"></div></details>
       </div>
+
+      <fieldset class="card card-flat">
+        <legend data-i18n="up.targetLegend">Mục tiêu của bạn</legend>
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="industrySel" data-i18n="up.industry">Ngành</label>
+            <select id="industrySel" class="select"></select>
+            <span class="hint" data-i18n="up.industryHint">Chưa chắc? Chọn "Để AI tự nhận diện".</span>
+          </div>
+          <div class="field">
+            <label for="targetRole" data-i18n="up.role">Vị trí mục tiêu (tùy chọn)</label>
+            <input id="targetRole" class="input" maxlength="80" autocomplete="off" data-i18n-placeholder="up.rolePh" placeholder="VD: Thực tập sinh Marketing">
+          </div>
+        </div>
+      </fieldset>
+
+      <details class="fold">
+        <summary data-i18n="up.piiLegend">Giúp che thông tin chính xác hơn (tùy chọn)</summary>
+        <p class="hint" data-i18n="up.piiHint">Các ô này CHỈ dùng trên máy bạn để tìm và che đúng thông tin của bạn. Chúng không bao giờ được gửi đi hay lưu lại.</p>
+        <div class="form-grid cols-3">
+          <div class="field"><label for="piiName" data-i18n="up.piiName">Họ tên của bạn</label><input id="piiName" class="input" autocomplete="off" maxlength="80"></div>
+          <div class="field"><label for="piiEmail" data-i18n="up.piiEmail">Email</label><input id="piiEmail" class="input" type="email" autocomplete="off" maxlength="120" aria-describedby="piiEmailErr"><span class="field-error" id="piiEmailErr" aria-live="polite"></span></div>
+          <div class="field"><label for="piiPhone" data-i18n="up.piiPhone">Số điện thoại</label><input id="piiPhone" class="input" type="tel" inputmode="tel" autocomplete="off" maxlength="20" aria-describedby="piiPhoneErr"><span class="field-error" id="piiPhoneErr" aria-live="polite"></span></div>
+        </div>
+      </details>
+
+      <fieldset class="card card-flat" id="consentBox">
+        <legend data-i18n="consent.legend">Đồng thuận phân tích CV (bắt buộc)</legend>
+        <ul class="small">
+          <li data-i18n="consent.purpose">Mục đích: CV của bạn chỉ được dùng để chấm điểm, gợi ý cải thiện và gợi ý việc làm.</li>
+          <li data-i18n="consent.mask">File gốc được đọc ngay trên máy bạn. Chỉ văn bản đã che thông tin cá nhân được đưa đi phân tích (khi dùng AI thật: gửi qua n8n đến dịch vụ AI).</li>
+          <li data-i18n="consent.check">Việc che là tự động và có thể sót. Bạn được xem lại đúng nội dung sẽ gửi trước khi bấm phân tích.</li>
+          <li data-i18n="consent.store">Kết quả chỉ được lưu vào lịch sử khi bạn đăng nhập và tự bật "Lưu lịch sử", tối đa 6 tháng.</li>
+          <li data-i18n="consent.delete">Tự nguyện: bạn có thể dừng bất cứ lúc nào, và xóa dữ liệu đã lưu.</li>
+          <li data-i18n="consent.ref">Điểm số chỉ để tham khảo, không quyết định việc bạn có được tuyển hay không.</li>
+        </ul>
+        <p class="small"><a href="#/about?s=privacy" data-i18n="home.privCta">Xem cách chúng tôi xử lý dữ liệu</a></p>
+        <label class="check"><input type="checkbox" id="consentAnalyze" aria-describedby="consentErr"><span data-i18n="consent.label">Tôi đã đọc các nội dung về dữ liệu ở trên và đồng ý cho CVSIGHT phân tích CV của tôi.</span></label>
+        <div class="field-error" id="consentErr" aria-live="polite"></div>
+      </fieldset>
 
       <div class="sticky-actions">
         <div class="row-between">
@@ -932,6 +938,7 @@ dialog.modal[open]{animation:popIn var(--dur) var(--ease)}
           <li><a href="#/jobs" data-i18n="nav.jobs">Việc làm</a></li>
           <li><a href="#/history" data-i18n="nav.history">Lịch sử</a></li>
           <li><a href="#/my-data" data-i18n="nav.mydata">Dữ liệu của tôi</a></li>
+          <li><a href="#/about" data-i18n="nav.about">Giải trình</a></li>
         </ul>
       </nav>
       <div>
@@ -1073,8 +1080,8 @@ const I18N_PAIRS = {
   "common.unknown": ["Không rõ", "Unknown"],
 
   "home.eyebrow": ["AI phân tích CV · bảo vệ quyền riêng tư", "AI CV analysis · privacy first"],
-  "home.title1": ["Hiểu CV của bạn thiếu gì", "See what your CV is missing"],
-  "home.title2": ["trước khi nhà tuyển dụng thấy", "before recruiters do"],
+  "home.title1": ["Tải CV lên, biết ngay", "Upload your CV and see"],
+  "home.title2": ["cần sửa gì và hợp việc nào", "what to fix and which jobs fit"],
   "home.lead": ["CVSIGHT chấm điểm CV theo rubric của từng ngành, chỉ ra điểm tốt và việc nên sửa trước tiên, rồi gợi ý việc làm phù hợp. Thông tin cá nhân được che ngay trên máy bạn.", "CVSIGHT scores your CV against an industry rubric, shows what works and what to fix first, then suggests matching jobs. Personal details are masked right on your device."],
   "home.ctaMain": ["Phân tích CV của tôi", "Analyze my CV"],
   "home.ctaDemo": ["Xem demo", "See a demo"],
@@ -1114,11 +1121,13 @@ const I18N_PAIRS = {
   "flow.stepOf": ["Bước {n} trên 5", "Step {n} of 5"],
 
   "consent.legend": ["Đồng thuận phân tích CV (bắt buộc)", "Consent to analyse your CV (required)"],
-  "consent.purpose": ["Mục đích: chấm điểm CV và gợi ý cải thiện, việc làm tham khảo.", "Purpose: score your CV and suggest improvements and reference jobs."],
-  "consent.voluntary": ["Tự nguyện: bạn có thể dừng bất cứ lúc nào.", "Voluntary: you can stop at any time."],
-  "consent.mask": ["Thông tin cá nhân được che ngay trên máy trước khi gửi cho AI.", "Personal details are masked on your device before reaching the AI."],
-  "consent.delete": ["Bạn có quyền xóa dữ liệu trên thiết bị và dữ liệu đã lưu (nếu có).", "You can delete on-device data and any saved data."],
-  "consent.label": ["Tôi đã đọc và đồng ý cho CVSIGHT phân tích CV đã ẩn danh của tôi.", "I have read this and agree to let CVSIGHT analyse my anonymised CV."],
+  "consent.purpose": ["Mục đích: CV của bạn chỉ được dùng để chấm điểm, gợi ý cải thiện và gợi ý việc làm.", "Purpose: your CV is used only to score it, suggest improvements and suggest jobs."],
+  "consent.mask": ["File gốc được đọc ngay trên máy bạn. Chỉ văn bản đã che thông tin cá nhân được đưa đi phân tích (khi dùng AI thật: gửi qua n8n đến dịch vụ AI).", "The original file is read on your device. Only the masked text is analysed (with real AI: sent through n8n to an AI service)."],
+  "consent.check": ["Việc che là tự động và có thể sót. Bạn được xem lại đúng nội dung sẽ gửi trước khi bấm phân tích.", "Masking is automatic and may miss things. You can review exactly what will be sent before analysing."],
+  "consent.store": ["Kết quả chỉ được lưu vào lịch sử khi bạn đăng nhập và tự bật \"Lưu lịch sử\", tối đa 6 tháng.", "Results are saved to history only if you sign in and turn on \"Save history\", for up to 6 months."],
+  "consent.delete": ["Tự nguyện: bạn có thể dừng bất cứ lúc nào, và xóa dữ liệu đã lưu.", "Voluntary: you can stop at any time and delete saved data."],
+  "consent.ref": ["Điểm số chỉ để tham khảo, không quyết định việc bạn có được tuyển hay không.", "Scores are for reference only and do not decide whether you are hired."],
+  "consent.label": ["Tôi đã đọc các nội dung về dữ liệu ở trên và đồng ý cho CVSIGHT phân tích CV của tôi.", "I have read the data terms above and agree to let CVSIGHT analyse my CV."],
   "consent.required": ["Bạn cần tick ô đồng thuận để tiếp tục.", "Please tick the consent box to continue."],
 
   "up.title": ["Tải CV của bạn", "Upload your CV"],
@@ -1470,7 +1479,7 @@ const I18N_PAIRS = {
   "ab.src5": ["Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15", "Personal Data Protection Law 91/2025/QH15 (Vietnam)"],
   "ab.src6": ["Luật Trí tuệ nhân tạo 134/2025/QH15", "Law on Artificial Intelligence 134/2025/QH15 (Vietnam)"],
   "ab.src7": ["SHRM – The State of AI in Human Resources Report 2026", "SHRM – The State of AI in Human Resources Report 2026"],
-  "ab.src8": ["Nhóm 6 – 30 CV mẫu ẩn danh có đồng thuận & bộ thước đo từ JD thực tập công khai, 11/2026", "Group 6 – 30 consented anonymised sample CVs & rubric derived from public internship JDs, Nov 2026"],
+  "ab.src8": ["Nhóm 6 – 21 CV mẫu ẩn danh có đồng thuận & bộ thước đo từ JD thực tập công khai, 11/2026", "Group 6 – 21 consented anonymised sample CVs & rubric derived from public internship JDs, Nov 2026"],
   "ab.humanTitle": ["Con người quyết định cuối cùng", "Humans make the final call"],
   "ab.human": ["AI chỉ gợi ý. Bạn tự bấm Ứng tuyển / Lưu / Bỏ qua hoặc sang trang tuyển dụng thật. Không có hành động tự động nào.", "The AI only suggests. You choose Apply / Save / Skip or visit real job sites yourself. Nothing happens automatically."],
   "ab.proposedNote": ["Ví dụ rubric do AI đề xuất (chưa kiểm chứng):", "Example AI-proposed rubric (unverified):"],
@@ -1613,7 +1622,86 @@ const AI_PROPOSED_RUBRICS = [
       tour: ["Điều hành tour", "Tour operations", "tour", "hướng dẫn viên", "tour guide", "lữ hành"], pms: ["Phần mềm khách sạn", "Hotel PMS", "opera", "pms"],
       event: ["Tổ chức sự kiện", "Event coordination", "sự kiện", "event"], complaint: ["Xử lý phàn nàn", "Complaint handling", "phàn nàn", "complaint", "khiếu nại"] } }
 ];
+// ===== JS: 7 nhóm ngành + rubric nháp + nhận diện ngành =====
+const GROUPS = [
+  { id: "tech", vi: "Công nghệ & Dữ liệu", en: "Technology & Data" },
+  { id: "biz", vi: "Kinh doanh, Thương mại & Logistics", en: "Business, Commerce & Logistics" },
+  { id: "fin", vi: "Tài chính – Kế toán – Nhân sự", en: "Finance – Accounting – HR" },
+  { id: "health", vi: "Y tế, Dược & Chăm sóc sức khỏe", en: "Healthcare & Pharmacy" },
+  { id: "media", vi: "Truyền thông, Ngôn ngữ & Sáng tạo", en: "Media, Languages & Creative" },
+  { id: "eng", vi: "Kỹ thuật, Hạ tầng & Năng lượng", en: "Engineering, Infrastructure & Energy" },
+  { id: "edu", vi: "Giáo dục & Dịch vụ", en: "Education & Services" }
+];
+// [key, nhóm, tên VI, tên EN, từ khóa NHẬN DIỆN (chuyên ngành/chức danh), kỹ năng "VI|EN|từ khóa;..." ]
+const FIELD_DEFS = [
+  ["cntt","tech","Công nghệ thông tin & Phần mềm","IT & Software engineering","công nghệ thông tin,kỹ thuật phần mềm,lập trình viên,software engineer,software engineering,computer science,khoa học máy tính,developer,front-end,frontend,back-end,backend,phát triển web",""],
+  ["ai","tech","Trí tuệ nhân tạo (AI)","Artificial intelligence","trí tuệ nhân tạo,artificial intelligence,machine learning,học máy,deep learning,computer vision,ai engineer,kỹ sư ai","Python|Python|python;Học máy|Machine learning|machine learning,học máy,scikit-learn;Deep learning|Deep learning|deep learning,tensorflow,pytorch;NLP / LLM|NLP / LLM|nlp,llm,xử lý ngôn ngữ tự nhiên;Thị giác máy tính|Computer vision|computer vision,opencv;Toán & thống kê|Maths & statistics|đại số tuyến tính,xác suất,thống kê,statistics;Triển khai mô hình|Model deployment|docker,mlops,api"],
+  ["data","tech","Khoa học dữ liệu","Data science","khoa học dữ liệu,data science,phân tích dữ liệu,data analyst,data scientist,data engineer,business intelligence","SQL|SQL|sql;Python / R|Python / R|python,pandas;Trực quan hóa|Data visualisation|power bi,tableau,looker;Thống kê|Statistics|thống kê,statistics,hồi quy;Excel|Excel|excel,pivot;Làm sạch dữ liệu / ETL|Data cleaning / ETL|etl,làm sạch dữ liệu,data cleaning;Dashboard|Dashboards|dashboard,báo cáo dữ liệu"],
+  ["security","tech","An ninh mạng","Cybersecurity","an ninh mạng,an toàn thông tin,cybersecurity,cyber security,information security,pentest,soc analyst","Mạng máy tính|Networking|tcp/ip,mạng máy tính,networking,ccna;Linux|Linux|linux;Kiểm thử xâm nhập|Penetration testing|pentest,penetration testing,burp suite;Giám sát / SIEM|SIEM monitoring|siem,splunk;Tường lửa|Firewalls|firewall,tường lửa;Lỗ hổng|Vulnerability assessment|owasp,lỗ hổng,vulnerability;Lập trình kịch bản|Scripting|python,bash"],
+  ["marketing","biz","Marketing","Marketing","marketing",""],
+  ["tmdt","biz","Thương mại điện tử","E-commerce","thương mại điện tử,e-commerce,ecommerce,sàn thương mại điện tử","Vận hành sàn|Marketplace operations|shopee,lazada,tiktok shop;Quảng cáo số|Digital ads|facebook ads,google ads,quảng cáo;Nội dung sản phẩm|Product content|content,mô tả sản phẩm;Phân tích số liệu|Analytics|analytics,doanh thu,chuyển đổi;Chăm sóc khách hàng|Customer care|chăm sóc khách hàng,customer service;Excel|Excel|excel;Quản lý đơn hàng|Order management|đơn hàng,tồn kho"],
+  ["xnk","biz","Xuất nhập khẩu","Import – Export","xuất nhập khẩu,import export,import - export,kinh doanh quốc tế,international business,hải quan,chứng từ xuất nhập khẩu","Chứng từ|Trade documents|bill of lading,vận đơn,invoice,packing list;Incoterms|Incoterms|incoterms;Thủ tục hải quan|Customs|hải quan,customs,hs code;Thanh toán quốc tế|International payment|l/c,thanh toán quốc tế;Tiếng Anh|English|tiếng anh,english,ielts,toeic;Đàm phán|Negotiation|đàm phán,negotiation;Excel|Excel|excel"],
+  ["logistics","biz","Logistics & Chuỗi cung ứng","Logistics & Supply chain","logistics,chuỗi cung ứng,supply chain,kho vận,thu mua,procurement","Quản lý kho|Warehousing|quản lý kho,warehouse,wms;Vận tải|Transportation|vận tải,giao nhận,freight;Tồn kho|Inventory|tồn kho,inventory;Thu mua|Procurement|thu mua,procurement,purchasing;Lập kế hoạch|Demand planning|kế hoạch cung ứng,demand planning,forecast;ERP|ERP|sap,erp;Excel|Excel|excel"],
+  ["kinh-doanh","biz","Quản trị kinh doanh & Bán hàng","Business administration & Sales","quản trị kinh doanh,business administration,nhân viên kinh doanh,sales executive,business development",""],
+  ["tai-chinh","fin","Tài chính – Ngân hàng","Finance & Banking","tài chính ngân hàng,tài chính - ngân hàng,tài chính – ngân hàng,finance,banking,giao dịch viên,tín dụng,phân tích đầu tư","Phân tích tài chính|Financial analysis|phân tích tài chính,financial analysis;Tín dụng|Credit|tín dụng,credit;Đầu tư|Investment|đầu tư,chứng khoán,investment;Excel|Excel|excel;Báo cáo tài chính|Financial statements|báo cáo tài chính,financial statement;Chăm sóc khách hàng|Client service|khách hàng,customer;Chứng chỉ|Certificates|cfa,frm"],
+  ["ke-toan","fin","Kế toán","Accounting","kế toán,accounting,accountant",""],
+  ["kiem-toan","fin","Kiểm toán","Auditing","kiểm toán,auditing,auditor","Kiểm toán|Audit procedures|kiểm toán,audit;Chuẩn mực|VAS / IFRS|vas,ifrs;Báo cáo tài chính|Financial statements|báo cáo tài chính,financial statement,bctc;Kiểm soát nội bộ|Internal control|kiểm soát nội bộ,internal control;Excel|Excel|excel,pivot;Thuế|Tax|thuế,tax;Chứng chỉ|ACCA / CPA|acca,cpa,cfa"],
+  ["nhan-su","fin","Quản trị nhân lực","Human resources","quản trị nhân lực,nhân sự,human resources,human resource,tuyển dụng,recruiter,talent acquisition",""],
+  ["y-khoa","health","Y khoa","Medicine","y khoa,y đa khoa,bác sĩ,medicine,medical student,răng hàm mặt","Khám lâm sàng|Clinical examination|lâm sàng,clinical;Chẩn đoán|Diagnosis|chẩn đoán,diagnosis;Cấp cứu|Emergency care|cấp cứu,emergency;Hồ sơ bệnh án|Medical records|bệnh án,medical records;Nghiên cứu y khoa|Medical research|nghiên cứu,research;Giao tiếp người bệnh|Patient communication|người bệnh,bệnh nhân,patient"],
+  ["duoc","health","Dược học","Pharmacy","dược học,dược sĩ,pharmacy,pharmacist,trình dược viên","Tư vấn thuốc|Drug counselling|tư vấn thuốc,đơn thuốc;Dược lâm sàng|Clinical pharmacy|dược lâm sàng,dược lý;GPP / GMP|GPP / GMP|gpp,gmp,gsp;Kiểm nghiệm|Quality testing|kiểm nghiệm,hplc;Bào chế|Formulation|bào chế,formulation;Nhà thuốc|Pharmacy operations|nhà thuốc,pharmacy"],
+  ["dieu-duong","health","Điều dưỡng","Nursing","điều dưỡng,nursing,nurse,hộ sinh","Chăm sóc người bệnh|Patient care|chăm sóc người bệnh,chăm sóc bệnh nhân,patient care;Dấu hiệu sinh tồn|Vital signs|dấu hiệu sinh tồn,vital signs;Tiêm truyền|Injections & IV|tiêm,truyền dịch;Vô khuẩn|Infection control|vô khuẩn,nhiễm khuẩn,infection control;Sơ cấp cứu|First aid|sơ cứu,cấp cứu,first aid;Hồ sơ|Nursing records|hồ sơ,bệnh án"],
+  ["tam-ly","health","Tâm lý học","Psychology","tâm lý học,psychology,tham vấn tâm lý,psychologist","Tham vấn|Counselling|tham vấn,counselling,counseling;Lắng nghe|Active listening|lắng nghe,listening;Đánh giá tâm lý|Psychological assessment|trắc nghiệm tâm lý,đánh giá tâm lý;Nghiên cứu|Research|nghiên cứu,spss,research;Đạo đức nghề|Professional ethics|đạo đức,bảo mật thông tin"],
+  ["lam-dep","health","Dịch vụ làm đẹp","Beauty services","làm đẹp,thẩm mỹ,spa,chăm sóc da,makeup,trang điểm,beauty,cosmetology","Chăm sóc da|Skincare|chăm sóc da,skincare;Trang điểm|Make-up|trang điểm,makeup;Tư vấn khách hàng|Consultation|tư vấn,consultation;Vệ sinh an toàn|Hygiene|vô trùng,vệ sinh,hygiene;Nail / Tóc|Nail / Hair|nail,tóc,hair"],
+  ["truyen-thong","media","Truyền thông đa phương tiện","Multimedia communications","truyền thông đa phương tiện,multimedia,báo chí,journalism,biên tập viên,content creator,sản xuất nội dung","Viết / biên tập|Writing & editing|viết bài,biên tập,copywriting;Quay dựng|Video production|quay phim,dựng video,premiere,capcut;Chụp ảnh|Photography|chụp ảnh,photography,lightroom;Mạng xã hội|Social media|social media,fanpage,tiktok,mạng xã hội;Kịch bản|Scriptwriting|kịch bản,storyboard;Thiết kế cơ bản|Basic design|canva,photoshop"],
+  ["pr","media","Quan hệ công chúng (PR)","Public relations","quan hệ công chúng,public relations,pr executive,pr intern,quản trị sự kiện","Thông cáo báo chí|Press releases|thông cáo báo chí,press release;Quan hệ báo chí|Media relations|báo chí,media relations;Sự kiện|Events|sự kiện,event;Xử lý khủng hoảng|Crisis handling|khủng hoảng,crisis;Viết nội dung|Writing|viết bài,content;Thuyết trình|Presentation|thuyết trình,presentation"],
+  ["thiet-ke","media","Thiết kế đồ họa & UI/UX","Graphic & UI/UX design","thiết kế đồ họa,graphic design,graphic designer,ui/ux,ux designer,ui designer,product designer,mỹ thuật",""],
+  ["ngon-ngu","media","Ngôn ngữ & Biên phiên dịch","Languages & Translation","ngôn ngữ anh,ngôn ngữ trung,ngôn ngữ nhật,ngôn ngữ hàn,biên phiên dịch,biên dịch,phiên dịch,translator,interpreter,linguistics","Biên dịch|Translation|biên dịch,translation,translate;Phiên dịch|Interpreting|phiên dịch,interpreting;Chứng chỉ ngoại ngữ|Language certificates|ielts,toeic,hsk,jlpt,topik;Hiệu đính|Proofreading|hiệu đính,proofreading;Công cụ dịch|CAT tools|trados,cat tool;Giao tiếp|Communication|giao tiếp,communication"],
+  ["co-khi","eng","Cơ khí – Ô tô","Mechanical & Automotive","cơ khí,ô tô,mechanical engineering,automotive,cơ điện tử,chế tạo máy","CAD|CAD|autocad,solidworks,catia;CNC / gia công|CNC / machining|cnc,gia công;Bản vẽ kỹ thuật|Technical drawing|bản vẽ;Bảo trì|Maintenance|bảo trì,maintenance;Mô phỏng|Simulation|ansys,mô phỏng;Sửa chữa ô tô|Vehicle diagnostics|động cơ,chẩn đoán ô tô"],
+  ["dien-tdh","eng","Điện – Tự động hóa","Electrical & Automation","tự động hóa,kỹ thuật điện,điện tử,automation,electrical engineering,điện công nghiệp,điều khiển","PLC|PLC|plc,siemens,mitsubishi;SCADA / HMI|SCADA / HMI|scada,hmi;Thiết kế mạch|Circuit design|mạch điện,altium,pcb;Vi điều khiển|Microcontrollers|arduino,stm32,vi điều khiển;CAD điện|Electrical CAD|autocad,eplan;Bảo trì điện|Electrical maintenance|bảo trì,tủ điện"],
+  ["xay-dung","eng","Xây dựng – Kiến trúc","Construction & Architecture","xây dựng,kiến trúc,kiến trúc sư,civil engineering,architecture,architect,công trình","AutoCAD|AutoCAD|autocad;Revit / BIM|Revit / BIM|revit,bim;Dựng 3D|3D modelling|sketchup,3ds max,lumion;Kết cấu|Structural analysis|kết cấu,sap2000,etabs;Giám sát|Site supervision|giám sát,thi công;Dự toán|Cost estimation|dự toán,bóc tách khối lượng"],
+  ["qaqc","eng","Quản lý chất lượng (QA/QC)","Quality assurance / control","quản lý chất lượng,qa/qc,quality assurance,quality control,kiểm soát chất lượng","ISO 9001|ISO 9001|iso 9001,iso;Kiểm tra chất lượng|Inspection|kiểm tra chất lượng,inspection;7 công cụ / SPC|7 QC tools / SPC|7 công cụ,spc,pareto;Cải tiến|Lean / Six Sigma|lean,six sigma,kaizen,5s;Phân tích lỗi|Root cause analysis|fmea,nguyên nhân gốc,8d;Excel|Excel|excel"],
+  ["moi-truong","eng","Môi trường & Năng lượng","Environment & Energy","kỹ thuật môi trường,khoa học môi trường,environmental engineering,năng lượng tái tạo,renewable energy,kỹ thuật năng lượng","Xử lý nước / chất thải|Water & waste treatment|xử lý nước,nước thải,chất thải;Đánh giá tác động|Impact assessment|đtm,tác động môi trường;Quan trắc|Monitoring|quan trắc,lấy mẫu;ISO 14001|ISO 14001|iso 14001;Điện mặt trời / gió|Solar / wind|điện mặt trời,solar,điện gió;An toàn (HSE)|HSE|hse,an toàn lao động"],
+  ["su-pham","edu","Sư phạm & Giảng dạy","Teaching & Education","sư phạm,giáo viên,giáo dục tiểu học,giáo dục mầm non,khoa học giáo dục,giảng viên,gia sư,trợ giảng,teacher,teaching,tutor,pedagogy","Soạn giáo án|Lesson planning|giáo án,lesson plan;Giảng dạy|Teaching|giảng dạy,đứng lớp,dạy học,teaching;Quản lý lớp|Classroom management|quản lý lớp,chủ nhiệm,classroom;Đánh giá học sinh|Student assessment|chấm bài,đánh giá học sinh,assessment;Công cụ dạy học|Teaching tools|powerpoint,google classroom,kahoot;Phụ huynh & học sinh|Students & parents|học sinh,phụ huynh,students"],
+  ["dao-tao","edu","Đào tạo kỹ năng","Skills training","đào tạo kỹ năng,chuyên viên đào tạo,training specialist,corporate training,trainer,huấn luyện viên","Thiết kế chương trình|Curriculum design|chương trình đào tạo,curriculum;Đứng lớp|Facilitation|đứng lớp,facilitation,workshop;Đánh giá sau đào tạo|Training evaluation|đánh giá sau đào tạo,khảo sát;Thuyết trình|Presentation|thuyết trình,presentation;E-learning|E-learning|e-learning,lms;Tổ chức lớp|Coordination|tổ chức lớp,điều phối"],
+  ["du-lich","edu","Du lịch – Khách sạn","Tourism & Hospitality","du lịch,khách sạn,lữ hành,hướng dẫn viên,lễ tân,hospitality,tourism,hotel,front desk",""],
+  ["nha-hang","edu","Nhà hàng & Ẩm thực","Restaurant & Culinary","nhà hàng,ẩm thực,đầu bếp,phụ bếp,pha chế,barista,bartender,restaurant,culinary,f&b","Phục vụ|Table service|phục vụ,service;Pha chế|Beverages|pha chế,barista,bartender;Chế biến|Food preparation|chế biến,bếp,nấu;An toàn thực phẩm|Food safety|vệ sinh an toàn thực phẩm,haccp;POS / đặt bàn|POS / booking|pos,đặt bàn;Ngoại ngữ|Languages|tiếng anh,english"]
+];
+const SIGNALS = {};
+FIELD_DEFS.forEach(([key, group, vi, en, sig, skillStr]) => {
+  SIGNALS[key] = sig.split(",");
+  let r = INDUSTRIES.concat(AI_PROPOSED_RUBRICS).find(x => x.industryKey === key);
+  if (!r) {
+    const skills = {};
+    skillStr.split(";").forEach((s, i) => { const [a, b, kw] = s.split("|"); skills[key + i] = [a, b, ...kw.split(",")]; });
+    r = { industryKey: key, version: "0.1-draft", status: "ai_proposed", criteria: makeCriteria([0.35, 0.30, 0.20, 0.15]), searchKeywords: [en + " intern", vi + " thực tập"], skills };
+    AI_PROPOSED_RUBRICS.push(r);
+  }
+  r.group = group; r.name = { vi, en };
+});
+const UNKNOWN_RUBRIC = { industryKey: "chua-xac-dinh", version: "0.1-draft", status: "ai_proposed", name: { vi: "Chưa xác định", en: "Not determined" },
+  criteria: makeCriteria([0.35, 0.30, 0.20, 0.15]), searchKeywords: ["internship", "fresher"],
+  skills: { g1: ["Giao tiếp", "Communication", "giao tiếp", "communication"], g2: ["Làm việc nhóm", "Teamwork", "làm việc nhóm", "teamwork"], g3: ["Tin học văn phòng", "Office tools", "excel", "word", "powerpoint"], g4: ["Ngoại ngữ", "Languages", "tiếng anh", "english", "ielts", "toeic"], g5: ["Lập kế hoạch", "Planning", "kế hoạch", "planning"] } };
 const ALL_RUBRICS = INDUSTRIES.concat(AI_PROPOSED_RUBRICS);
+
+/** Nhận diện ngành: chuyên ngành/chức danh nặng điểm hơn kỹ năng chung; không đủ bằng chứng thì KHÔNG đoán. */
+function detectIndustry(text, targetRole) {
+  const body = String(text || "").normalize("NFC");
+  const key = body.split("\n").filter(l => /(chuyên ngành|ngành|major|đại học|university|cao đẳng|college|cử nhân|mục tiêu|objective|vị trí)/iu.test(l)).join("\n");
+  const lines = body.split("\n");
+  const extra = [];
+  lines.forEach((l, i) => { if (/^\s*(mục tiêu( nghề nghiệp)?|objective|học vấn|education)\s*:?\s*$/iu.test(l)) extra.push(lines[i + 1] || ""); });
+  const focus = key + "\n" + extra.join("\n");
+  const role = String(targetRole || "").normalize("NFC");
+  const scored = ALL_RUBRICS.map(r => {
+    let n = 0;
+    (SIGNALS[r.industryKey] || []).forEach(k => { if (hasKw(body, k)) n += 3; if (hasKw(focus, k)) n += 4; if (role && hasKw(role, k)) n += 8; });
+    n += Math.min(5, skillCheck(body, r).found.length);
+    return { r, n };
+  }).sort((a, b) => b.n - a.n);
+  const top = scored[0], second = scored[1];
+  if (top.n < 6 || top.n === second.n) return { rubric: UNKNOWN_RUBRIC, confidence: 0 };
+  return { rubric: top.r, confidence: Math.round(clamp(0.5 + 0.45 * (top.n - second.n) / top.n, 0.5, 0.96) * 100) / 100 };
+}
 
 // ===== JS: DỮ LIỆU MẪU – Việc làm (HƯ CẤU, không phải doanh nghiệp thật) =====
 const LOC = { hn: { vi: "Hà Nội", en: "Hanoi" }, hcm: { vi: "TP. Hồ Chí Minh", en: "Ho Chi Minh City" }, dn: { vi: "Đà Nẵng", en: "Da Nang" } };
@@ -1646,8 +1734,16 @@ const JOBS = [
     title: { vi: "Thực tập sinh Lễ tân khách sạn", en: "Hotel Front Office Intern" }, company: { vi: "Khách sạn Biển Ngọc (mẫu)", en: "Bien Ngoc Hotel (sample)" } }
 ];
 
+ALL_RUBRICS.filter(r => !JOBS.some(j => j.industry === r.industryKey)).forEach((r, i) => {
+  JOBS.push({ id: "J" + String(101 + i), industry: r.industryKey, level: "intern", loc: ["hn", "hcm", "dn"][i % 3], skills: Object.keys(r.skills).slice(0, 5),
+    title: { vi: "Thực tập sinh " + r.name.vi, en: r.name.en + " Intern" }, company: { vi: "Đơn vị tuyển dụng minh họa (mẫu)", en: "Illustrative employer (sample)" } });
+});
+
 // ===== JS: DỮ LIỆU MẪU – CV tổng hợp (người giả, email @example.com) =====
 const SAMPLE_CVS = [
+  { id: "cv-edu", industry: "su-pham", label: { vi: "CV Sư phạm (mẫu)", en: "Teaching CV (sample)" }, text: {
+    vi: "Nguyễn Minh An\nan.demo@example.com | 0900 111 222\n\nHỌC VẤN\nĐại học – Chuyên ngành Sư phạm Ngữ văn (2022–2026).\n\nKINH NGHIỆM\nTrợ giảng tại trung tâm (8 tháng): soạn giáo án, đứng lớp 25 học sinh, chấm bài, trao đổi với phụ huynh. Viết nội dung thông báo cho fanpage lớp.\n\nKỸ NĂNG\nPowerPoint, Canva, quản lý lớp.",
+    en: "Nguyen Minh An\nan.demo@example.com | 0900 111 222\n\nEDUCATION\nUniversity – Major in Literature Teaching (2022–2026).\n\nEXPERIENCE\nTeaching assistant (8 months): lesson plans, taught 25 students, assessment, met parents. Wrote content for the class fanpage.\n\nSKILLS\nPowerPoint, Canva, classroom management." } },
   { id: "cv-mkt", industry: "marketing", label: { vi: "CV Marketing (mẫu)", en: "Marketing CV (sample)" }, text: {
     vi: "Trần Thu Hà\nEmail: thuha.demo@example.com | SĐT: 0912 345 678\nNgày sinh: 12/05/2003 | Giới tính: Nữ\nĐịa chỉ: Số 12 ngõ 45 đường Láng, Đống Đa, Hà Nội\nfacebook.com/thuha.demo\n\nMỤC TIÊU\nTrở thành Thực tập sinh Digital Marketing, phát triển kỹ năng content và phân tích số liệu.\n\nHỌC VẤN\nĐại học – Chuyên ngành Marketing (2021–2025). GPA 3.3/4. Môn học: Hành vi người tiêu dùng, Marketing số.\n\nKINH NGHIỆM\nCộng tác viên Content – Fanpage câu lạc bộ (06/2023–nay)\n- Viết 40+ bài đăng Facebook, TikTok; tăng lượt tiếp cận trung bình 35% sau 3 tháng.\n- Lên kế hoạch truyền thông cho chiến dịch tuyển thành viên, 120 người đăng ký.\nDự án môn học: Nghiên cứu thị trường trà sữa – khảo sát 200 sinh viên, trình bày insight.\n\nKỸ NĂNG\nContent, mạng xã hội, Canva, Excel, tiếng Anh (IELTS 6.5).\n\nHOẠT ĐỘNG\nTrưởng ban truyền thông CLB Marketing; tình nguyện viên sự kiện hướng nghiệp.",
     en: "Tran Thu Ha\nEmail: thuha.demo@example.com | Phone: +84 912 345 678\nDate of birth: 12/05/2003 | Gender: Female\nAddress: No. 12, Lane 45, Lang Street, Dong Da, Hanoi\nfacebook.com/thuha.demo\n\nOBJECTIVE\nDigital Marketing Intern, growing content and data analysis skills.\n\nEDUCATION\nUniversity – Major in Marketing (2021–2025). GPA 3.3/4. Courses: Consumer Behaviour, Digital Marketing.\n\nEXPERIENCE\nContent Collaborator – student club fanpage (06/2023–present)\n- Wrote 40+ Facebook and TikTok posts; increased average reach by 35% in 3 months.\n- Planned the media plan for a member recruitment campaign, 120 sign-ups.\nCourse project: market research on bubble tea – survey of 200 students, presented insights.\n\nSKILLS\nContent, social media, Canva, Excel, English (IELTS 6.5).\n\nACTIVITIES\nHead of communications, Marketing Club; volunteer at a career fair." } },
@@ -1657,7 +1753,7 @@ const SAMPLE_CVS = [
   { id: "cv-acc", industry: "ke-toan", label: { vi: "CV Kế toán (mẫu)", en: "Accounting CV (sample)" }, text: {
     vi: "Phạm Ngọc Lan\nEmail: lan.pham.demo@example.com – Điện thoại: (+84) 903 111 222\nQuê quán: Nam Định\n\nHỌC VẤN\nĐại học – Kế toán (2021–2025), GPA 3.5/4.\n\nKINH NGHIỆM\nThực tập sinh kế toán (2 tháng): hỗ trợ hạch toán chứng từ, nhập liệu trên MISA, đối chiếu công nợ 50 khách hàng.\n\nKỸ NĂNG\nExcel (VLOOKUP, Pivot), kế toán, thuế GTGT cơ bản.\n\nCHỨNG CHỈ & HOẠT ĐỘNG\nĐang học ACCA (F1–F3). Thành viên CLB Kế toán – Kiểm toán.",
     en: "Pham Ngoc Lan\nEmail: lan.pham.demo@example.com – Phone: (+84) 903 111 222\nHometown: Nam Dinh\n\nEDUCATION\nUniversity – Accounting (2021–2025), GPA 3.5/4.\n\nEXPERIENCE\nAccounting intern (2 months): supported bookkeeping, data entry in MISA, reconciliation for 50 customers.\n\nSKILLS\nExcel (VLOOKUP, Pivot), accounting, basic VAT.\n\nCERTIFICATES & ACTIVITIES\nStudying ACCA (F1–F3). Member of the Accounting & Audit Club." } },
-  { id: "cv-tour", industry: "du-lich", label: { vi: "CV Du lịch – Khách sạn (ngành lạ, mẫu)", en: "Tourism – Hospitality CV (uncommon industry, sample)" }, text: {
+  { id: "cv-tour", industry: "du-lich", label: { vi: "CV Du lịch – Khách sạn (mẫu)", en: "Tourism – Hospitality CV (sample)" }, text: {
     vi: "Võ Thanh Tâm\ntam.vo.demo@example.com | 0905 222 333\nĐịa chỉ: 25 Trần Phú, Hải Châu, Đà Nẵng\n\nHỌC VẤN\nCao đẳng – Quản trị khách sạn (2022–2025).\n\nKINH NGHIỆM\nThực tập lễ tân (front desk) tại khách sạn 4 sao – 4 tháng: check-in/check-out 60 lượt khách/ngày, dùng phần mềm Opera PMS, xử lý phàn nàn của khách.\nHỗ trợ tour du lịch biển cho đoàn khách Hàn Quốc 30 người.\n\nKỸ NĂNG\nTiếng Anh giao tiếp, tiếng Hàn sơ cấp, dịch vụ khách hàng, đặt phòng.\n\nHOẠT ĐỘNG\nTình nguyện viên sự kiện du lịch biển thành phố.",
     en: "Vo Thanh Tam\ntam.vo.demo@example.com | 0905 222 333\nAddress: 25 Tran Phu, Hai Chau, Da Nang\n\nEDUCATION\nCollege – Hotel Management (2022–2025).\n\nEXPERIENCE\nFront desk intern at a 4-star hotel – 4 months: check-in/check-out for 60 guests/day, used Opera PMS, handled guest complaints.\nSupported a beach tour for a group of 30 Korean guests.\n\nSKILLS\nConversational English, basic Korean, customer service, booking.\n\nACTIVITIES\nVolunteer at the city's beach tourism event." } }
 ];
@@ -2086,13 +2182,13 @@ function looksGarbage(s) {
   const letters = (sample.match(/\p{L}/gu) || []).length;
   return bad / sample.length > 0.05 || letters / sample.length < 0.3;
 }
-function cleanText(s) { return String(s || "").replace(/\r\n?/g, "\n").replace(/ /g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim(); }
+function cleanText(s) { return String(s || "").normalize("NFC").replace(/\r\n?/g, "\n").replace(/ /g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim(); }
 async function readAsText(file) {
   const buf = await file.arrayBuffer(); const b = new Uint8Array(buf);
   let enc = "utf-8";
   if (b[0] === 0xff && b[1] === 0xfe) enc = "utf-16le"; else if (b[0] === 0xfe && b[1] === 0xff) enc = "utf-16be";
   let s = new TextDecoder(enc, { fatal: false }).decode(buf);
-  if (enc === "utf-8" && (s.match(/ /g) || []).length > 20) { try { s = new TextDecoder("windows-1258").decode(buf); } catch (e) { } }
+  if (enc === "utf-8" && (s.match(/�/g) || []).length > 20) { try { s = new TextDecoder("windows-1258").decode(buf); } catch (e) { } }
   return s.replace(/^﻿/, "");
 }
 async function libOrFail(key, name) {
@@ -2301,7 +2397,7 @@ function skillCheck(text, rubric) {
   return { found, missing };
 }
 function skillLabel(rubric, id, lang) { const s = rubric.skills[id]; return s ? (lang === "en" ? s[1] : s[0]) : id; }
-function rubricByKey(k) { return ALL_RUBRICS.find(r => r.industryKey === k); }
+function rubricByKey(k) { return k === UNKNOWN_RUBRIC.industryKey ? UNKNOWN_RUBRIC : ALL_RUBRICS.find(r => r.industryKey === k); }
 function firstLineMatching(text, re) {
   const lines = text.split("\n").map(s => s.trim()).filter(Boolean);
   const ln = lines.find(l => re.test(l) && !/^\[[A-Z]+_\d+\]/.test(l));
@@ -2312,12 +2408,10 @@ const DEMO_RESPONSE = {
     const lang = payload.locale === "en" ? "en" : "vi";
     const T = (o, p) => { let s = o[lang]; if (p) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)); return s; };
     const text = payload.cv.text;
-    // 1) Nhận diện ngành
-    const scored = ALL_RUBRICS.map(r => ({ r, n: skillCheck(text, r).found.length })).sort((a, b) => b.n - a.n);
-    let rubric = rubricByKey(payload.industryHint) || scored[0].r;
-    const top = scored[0].n, second = scored[1] ? scored[1].n : 0;
-    let confidence = payload.industryHint !== "auto" && rubricByKey(payload.industryHint) ? 0.95 : clamp(0.5 + 0.45 * (top - second) / Math.max(top, 1), 0.5, 0.96);
-    confidence = Math.round(confidence * 100) / 100;
+    // 1) Nhận diện ngành (người dùng chọn thì luôn theo người dùng)
+    const picked = payload.industryHint !== "auto" ? rubricByKey(payload.industryHint) : null;
+    const det = picked ? { rubric: picked, confidence: 0.95 } : detectIndustry(text, payload.targetRole);
+    const rubric = det.rubric, confidence = det.confidence;
     const { found, missing } = skillCheck(text, rubric);
     const m = Object.keys(rubric.skills).length;
     // 2) Chấm từng tiêu chí (heuristic minh họa)
@@ -2357,7 +2451,8 @@ const DEMO_RESPONSE = {
     if (quant < 4) imps.push({ priority: quant < 2 ? "high" : "medium", issue: T(DEMO_TEXT.iQuant), suggestion: T(DEMO_TEXT.iQuantS) });
     if (scores.experience < 60) imps.push({ priority: "medium", issue: T(DEMO_TEXT.iExp), suggestion: T(DEMO_TEXT.iExpS) });
     if (payload.targetRole && !new RegExp(escapeRe(payload.targetRole.split(/\s+/)[0] || "x"), "iu").test(text)) imps.push({ priority: "medium", issue: T(DEMO_TEXT.iRole, { role: payload.targetRole }), suggestion: T(DEMO_TEXT.iRoleS) });
-    if (rubric.status === "ai_proposed") imps.push({ priority: "medium", issue: T(DEMO_TEXT.iProposed), suggestion: T(DEMO_TEXT.iProposedS) });
+    if (rubric === UNKNOWN_RUBRIC) imps.push({ priority: "high", issue: lang === "en" ? "Your industry couldn't be identified reliably" : "Chưa nhận diện chắc chắn được ngành của CV", suggestion: lang === "en" ? "Go back to step 1, pick your industry and analyse again." : "Quay lại bước 1, chọn đúng ngành rồi phân tích lại." });
+    else if (rubric.status === "ai_proposed") imps.push({ priority: "medium", issue: T(DEMO_TEXT.iProposed), suggestion: T(DEMO_TEXT.iProposedS) });
     if (scores.education < 65) imps.push({ priority: "low", issue: T(DEMO_TEXT.iEdu), suggestion: T(DEMO_TEXT.iEduS) });
     if (scores.activities < 60) imps.push({ priority: "low", issue: T(DEMO_TEXT.iAct), suggestion: T(DEMO_TEXT.iActS) });
     const order = { high: 0, medium: 1, low: 2 };
@@ -2439,6 +2534,7 @@ function buildAnalyzePayload() {
     requestId: uuid(), locale: S.lang, consent: true,
     industryHint: S.industryHint || "auto", targetRole: S.targetRole || "",
     lockedRubrics,
+    industryOptions: ALL_RUBRICS.map(r => ({ industryKey: r.industryKey, name: L(r.name), status: r.status })),
     cv: { text: S.masked ? S.masked.text : "", source: S.source, ocrUsed: !!S.ocrUsed },
     jobs: JOBS.map(j => ({ id: j.id, title: L(j.title), industry: j.industry, requiredSkills: j.skills.map(id => skillLabel(rubricByKey(j.industry), id, S.lang)), level: j.level, location: L(LOC[j.loc]) }))
   };
@@ -2638,10 +2734,11 @@ function initCarousel() {
 function renderIndustrySelect() {
   const sel = $("#industrySel"); if (!sel) return;
   const cur = S.industryHint || "auto";
-  sel.replaceChildren(h("option", { value: "auto" }, t("up.industryAuto")), ...INDUSTRIES.map(r => h("option", { value: r.industryKey }, L(r.name))));
+  const groups = () => GROUPS.map(g => h("optgroup", { label: L(g) }, ALL_RUBRICS.filter(r => r.group === g.id).map(r => h("option", { value: r.industryKey }, L(r.name)))));
+  sel.replaceChildren(h("option", { value: "auto" }, t("up.industryAuto")), ...groups());
   sel.value = cur;
   const jf = $("#jobIndustry");
-  if (jf) { const v = jf.value || "all"; jf.replaceChildren(h("option", { value: "all" }, t("jb.allInd")), ...ALL_RUBRICS.map(r => h("option", { value: r.industryKey }, L(r.name)))); jf.value = v; }
+  if (jf) { const v = jf.value || "all"; jf.replaceChildren(h("option", { value: "all" }, t("jb.allInd")), ...groups()); jf.value = v; }
 }
 function renderSamples() {
   const box = $("#sampleList"); if (!box) return;
@@ -3224,7 +3321,9 @@ function renderAbout() {
       h("div", { class: "grid-2" }, h("div", { class: "card" }, h("h3", null, "✓ ", t("ab.aiDo")), li(["ab.aiDo1", "ab.aiDo2", "ab.aiDo3", "ab.aiDo4"])), h("div", { class: "card" }, h("h3", null, "✕ ", t("ab.aiDont")), li(["ab.aiDont1", "ab.aiDont2", "ab.aiDont3"]))),
       h("div", { class: "mt-4" }, callout("", "i-hand", h("p", null, h("strong", null, t("ab.humanTitle") + ". "), t("ab.human")))),
       h("div", { class: "mt-3" }, aiLabel())),
-    sec("rubric", t("ab.rubricTitle"), h("p", { class: "muted" }, t("ab.rubricIntro")), INDUSTRIES.map(rubricTable), h("p", { class: "label" }, t("ab.proposedNote")), AI_PROPOSED_RUBRICS.map(rubricTable)),
+    sec("rubric", t("ab.rubricTitle"), h("p", { class: "muted" }, t("ab.rubricIntro")), h("details", { class: "fold" }, h("summary", null, S.lang === "en" ? "Verified rubrics" : "Rubric đã xác nhận"), INDUSTRIES.map(rubricTable)),
+      h("details", { class: "fold" }, h("summary", null, S.lang === "en" ? "Industries with AI-drafted rubrics (unverified)" : "Các ngành dùng rubric nháp do AI đề xuất (chưa kiểm chứng)"),
+        GROUPS.map(g => h("p", null, h("strong", null, L(g) + ": "), AI_PROPOSED_RUBRICS.filter(r => r.group === g.id).map(r => L(r.name)).join(", ") || "—")), rubricTable(AI_PROPOSED_RUBRICS[0]))),
     sec("privacy", t("ab.privTitle"),
       h("div", { class: "grid" }, [["ab.privMaskT", "ab.privMask"], ["ab.privSentT", "ab.privSent"], ["ab.privStoredT", "ab.privStored"], ["ab.privNeverT", "ab.privNever"], ["ab.privThirdT", "ab.privThird"], ["ab.privRightsT", "ab.privRights"]]
         .map(([tk, bk]) => h("article", { class: "card" }, h("h3", null, t(tk)), h("p", { class: "mb-0 small" }, t(bk, { m: CONFIG.RETENTION_MONTHS }))))),
