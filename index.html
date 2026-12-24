@@ -444,6 +444,18 @@ details.fold{background:var(--c-surface);border:1px solid var(--c-border);border
 details.fold>summary{font-weight:600}
 details.fold[open]>summary{margin-bottom:var(--sp-3)}
 
+/* ===== CSS: Phân tầng việc làm ===== */
+.tier-head{border-left:5px solid var(--c-success);padding:var(--sp-2) var(--sp-3);margin-top:var(--sp-3);background:var(--c-success-bg);border-radius:var(--r-sm)}
+.tier-head h2{font-size:var(--fs-h3);margin:0}
+.tier-head.tier-near{border-color:var(--c-accent);background:var(--c-warning-bg)}
+.other-jobs{border:1px dashed var(--c-border);border-radius:var(--r-md);padding:var(--sp-4);background:var(--c-surface-2);color:var(--c-muted);margin-top:var(--sp-5)}
+.other-jobs>summary{font-weight:700}
+.other-list{display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
+.other-row{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);border-bottom:1px solid var(--c-border);padding-bottom:var(--sp-2)}
+.other-row strong{font-weight:500}
+.job-card,.job-card *,.other-row>div{min-width:0}
+.job-card .ai-label,.job-card .btn,#extLinks .btn{white-space:normal}
+
 /* ===== CSS: Chuyển động ===== */
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
@@ -1734,9 +1746,50 @@ const JOBS = [
     title: { vi: "Thực tập sinh Lễ tân khách sạn", en: "Hotel Front Office Intern" }, company: { vi: "Khách sạn Biển Ngọc (mẫu)", en: "Bien Ngoc Hotel (sample)" } }
 ];
 
-ALL_RUBRICS.filter(r => !JOBS.some(j => j.industry === r.industryKey)).forEach((r, i) => {
-  JOBS.push({ id: "J" + String(101 + i), industry: r.industryKey, level: "intern", loc: ["hn", "hcm", "dn"][i % 3], skills: Object.keys(r.skills).slice(0, 5),
-    title: { vi: "Thực tập sinh " + r.name.vi, en: r.name.en + " Intern" }, company: { vi: "Đơn vị tuyển dụng minh họa (mẫu)", en: "Illustrative employer (sample)" } });
+// Vị trí mẫu theo ngành: "Tiếng Việt|English"
+const ROLES = {
+ cntt:["Lập trình viên Front-end|Front-end Developer","Lập trình viên Back-end|Back-end Developer","Lập trình viên Mobile|Mobile Developer","Kiểm thử phần mềm (Tester)|Software Tester","Hỗ trợ kỹ thuật IT|IT Support","Phân tích nghiệp vụ (BA)|Business Analyst"],
+ ai:["Kỹ sư Machine Learning|Machine Learning Engineer","Kỹ sư xử lý ngôn ngữ (NLP)|NLP Engineer","Kỹ sư thị giác máy tính|Computer Vision Engineer","Trợ lý nghiên cứu AI|AI Research Assistant","Kỹ sư ứng dụng AI|AI Application Engineer","Kỹ sư MLOps|MLOps Engineer"],
+ data:["Phân tích dữ liệu|Data Analyst","Kỹ sư dữ liệu|Data Engineer","Phân tích BI|BI Analyst","Khoa học dữ liệu|Data Scientist","Chuyên viên báo cáo|Reporting Specialist","Quản trị cơ sở dữ liệu|Database Administrator"],
+ security:["Phân tích SOC|SOC Analyst","Kiểm thử xâm nhập|Penetration Tester","Quản trị an ninh mạng|Network Security Admin","Tuân thủ an toàn thông tin|Security Compliance Officer","Ứng cứu sự cố|Incident Responder","Kỹ sư bảo mật ứng dụng|Application Security Engineer"],
+ marketing:["Digital Marketing|Digital Marketing","Content Marketing|Content Marketing","Social Media|Social Media","SEO|SEO","Nghiên cứu thị trường|Market Research","Trợ lý thương hiệu|Brand Assistant"],
+ tmdt:["Vận hành sàn TMĐT|Marketplace Operations","Quảng cáo sàn TMĐT|Marketplace Ads","Nội dung sản phẩm|Product Content","Chăm sóc khách hàng online|Online Customer Care","Phân tích bán hàng online|E-commerce Analyst","Điều phối livestream|Livestream Coordinator"],
+ xnk:["Chứng từ xuất nhập khẩu|Import-Export Documentation","Kinh doanh quốc tế|International Sales","Khai báo hải quan|Customs Declaration","Thu mua quốc tế|International Purchasing","Thanh toán quốc tế|International Payments","Điều phối đơn hàng xuất khẩu|Export Order Coordinator"],
+ logistics:["Điều phối vận tải|Transport Coordinator","Quản lý kho|Warehouse Management","Kế hoạch cung ứng|Supply Planning","Thu mua|Procurement","Chăm sóc khách hàng logistics|Logistics Customer Service","Phân tích chuỗi cung ứng|Supply Chain Analyst"],
+ "kinh-doanh":["Nhân viên kinh doanh|Sales Executive","Phát triển kinh doanh|Business Development","Chăm sóc khách hàng|Customer Success","Trợ lý quản lý|Management Assistant","Quản lý tài khoản|Account Executive","Vận hành kinh doanh|Sales Operations"],
+ "tai-chinh":["Chuyên viên tín dụng|Credit Officer","Giao dịch viên|Bank Teller","Phân tích đầu tư|Investment Analyst","Quan hệ khách hàng ngân hàng|Relationship Manager","Phân tích rủi ro|Risk Analyst","Môi giới chứng khoán|Securities Broker"],
+ "ke-toan":["Kế toán tổng hợp|General Accountant","Kế toán thuế|Tax Accountant","Kế toán công nợ|Receivables Accountant","Kế toán kho|Inventory Accountant","Kế toán thanh toán|Payables Accountant","Phân tích tài chính|Financial Analyst"],
+ "kiem-toan":["Trợ lý kiểm toán|Audit Assistant","Kiểm toán nội bộ|Internal Auditor","Kiểm soát tuân thủ|Compliance Officer","Tư vấn thuế|Tax Consultant","Kiểm soát nội bộ|Internal Control","Tư vấn rủi ro|Risk Advisory"],
+ "nhan-su":["Tuyển dụng|Recruiter","Lương & phúc lợi (C&B)|C&B Specialist","Đào tạo nội bộ|Learning & Development","Hành chính nhân sự|HR Admin","Truyền thông nội bộ|Internal Communications","Nhân sự tổng hợp|HR Generalist"],
+ "y-khoa":["Bác sĩ thực hành|Resident Doctor","Trợ lý nghiên cứu lâm sàng|Clinical Research Assistant","Tư vấn y khoa|Medical Advisor","Điều phối phòng khám|Clinic Coordinator","Biên tập nội dung y khoa|Medical Writer","Trình bày thông tin y khoa|Medical Science Liaison"],
+ duoc:["Dược sĩ nhà thuốc|Retail Pharmacist","Trình dược viên|Medical Representative","Kiểm nghiệm thuốc|Drug QC Analyst","Đảm bảo chất lượng dược|Pharma QA","Dược lâm sàng|Clinical Pharmacy","Đăng ký thuốc|Regulatory Affairs"],
+ "dieu-duong":["Điều dưỡng viên|Nurse","Điều dưỡng phòng khám|Clinic Nurse","Chăm sóc tại nhà|Home Care Nurse","Điều dưỡng cấp cứu|Emergency Nurse","Tư vấn tiêm chủng|Vaccination Advisor","Điều dưỡng trường học|School Nurse"],
+ "tam-ly":["Trợ lý tham vấn|Counselling Assistant","Tâm lý học đường|School Psychology","Nghiên cứu tâm lý|Psychology Research","Hỗ trợ trẻ đặc biệt|Special Needs Support","Tư vấn hướng nghiệp|Career Advisor","Chăm sóc sức khỏe tinh thần nhân viên|Employee Wellbeing"],
+ "lam-dep":["Kỹ thuật viên spa|Spa Therapist","Chuyên viên trang điểm|Make-up Artist","Tư vấn mỹ phẩm|Cosmetics Advisor","Kỹ thuật viên nail|Nail Technician","Thợ làm tóc|Hair Stylist","Quản lý spa|Spa Supervisor"],
+ "truyen-thong":["Sáng tạo nội dung|Content Creator","Biên tập viên|Editor","Phóng viên|Reporter","Dựng video|Video Editor","Sản xuất chương trình|Producer","Nhiếp ảnh|Photographer"],
+ pr:["Chuyên viên PR|PR Executive","Tổ chức sự kiện|Event Executive","Quan hệ báo chí|Media Relations","Truyền thông doanh nghiệp|Corporate Communications","Account agency|Agency Account","Trách nhiệm xã hội (CSR)|CSR Coordinator"],
+ "thiet-ke":["Thiết kế UI/UX|UI/UX Designer","Thiết kế đồ họa|Graphic Designer","Thiết kế sản phẩm|Product Designer","Thiết kế motion|Motion Designer","Thiết kế thương hiệu|Brand Designer","Thiết kế ấn phẩm|Print Designer"],
+ "ngon-ngu":["Biên dịch viên|Translator","Phiên dịch viên|Interpreter","Trợ lý dự án đa ngôn ngữ|Multilingual Project Assistant","Hiệu đính viên|Proofreader","Chăm sóc khách hàng ngoại ngữ|Multilingual Customer Care","Bản địa hóa nội dung|Localisation Specialist"],
+ "co-khi":["Kỹ sư thiết kế cơ khí|Mechanical Design Engineer","Kỹ sư bảo trì|Maintenance Engineer","Kỹ sư vận hành CNC|CNC Engineer","Kỹ thuật viên ô tô|Automotive Technician","Kỹ sư sản xuất|Production Engineer","Cố vấn dịch vụ ô tô|Service Advisor"],
+ "dien-tdh":["Kỹ sư tự động hóa|Automation Engineer","Lập trình PLC|PLC Programmer","Kỹ sư điện|Electrical Engineer","Thiết kế mạch|Circuit Designer","Kỹ sư nhúng|Embedded Engineer","Bảo trì điện|Electrical Maintenance"],
+ "xay-dung":["Kỹ sư giám sát|Site Supervisor","Kiến trúc sư|Architect","Kỹ sư kết cấu|Structural Engineer","Dự toán công trình|Quantity Surveyor","Họa viên BIM|BIM Modeller","Thiết kế nội thất|Interior Designer"],
+ qaqc:["Nhân viên QC|QC Inspector","Kỹ sư QA|QA Engineer","Chuyên viên ISO|ISO Coordinator","Kỹ sư cải tiến|Continuous Improvement Engineer","Chất lượng nhà cung cấp|Supplier Quality","Quản lý hồ sơ chất lượng|Quality Documentation"],
+ "moi-truong":["Kỹ sư môi trường|Environmental Engineer","Chuyên viên HSE|HSE Officer","Kỹ sư điện mặt trời|Solar Engineer","Quan trắc môi trường|Environmental Monitoring","Tư vấn ESG|ESG Consultant","Vận hành xử lý nước|Water Treatment Operator"],
+ "su-pham":["Giáo viên|Teacher","Trợ giảng|Teaching Assistant","Gia sư|Tutor","Biên soạn học liệu|Learning Content Writer","Giáo viên mầm non|Preschool Teacher","Giáo vụ|Academic Coordinator"],
+ "dao-tao":["Chuyên viên đào tạo|Training Specialist","Thiết kế chương trình học|Instructional Designer","Giảng viên kỹ năng mềm|Soft Skills Trainer","Điều phối lớp học|Training Coordinator","Vận hành E-learning|E-learning Administrator","Tư vấn khóa học|Course Consultant"],
+ "du-lich":["Lễ tân khách sạn|Hotel Receptionist","Hướng dẫn viên|Tour Guide","Điều hành tour|Tour Operator","Đặt phòng|Reservation Agent","Quan hệ khách lưu trú|Guest Relations","Tư vấn du lịch|Travel Consultant"],
+ "nha-hang":["Phục vụ nhà hàng|Restaurant Server","Pha chế|Barista","Phụ bếp|Kitchen Assistant","Giám sát ca|Shift Supervisor","Quản lý đặt bàn|Booking Host","Kiểm soát an toàn thực phẩm|Food Safety Officer"]
+};
+ALL_RUBRICS.forEach((r, i) => {
+  const ids = Object.keys(r.skills);
+  (ROLES[r.industryKey] || []).forEach((role, k) => {
+    const [vi, en] = role.split("|");
+    if (JOBS.some(j => j.industry === r.industryKey && j.title.vi.includes(vi))) return;
+    const level = ["intern", "fresher", "intern", "junior", "fresher", "intern"][k];
+    const firm = ["Sao Mai", "Hải Âu", "Đại Lộ Xanh", "Phương Nam Mới", "Núi Hồng"][(i + k) % 5];
+    JOBS.push({ id: "J" + (101 + i * 10 + k), industry: r.industryKey, level, loc: ["hn", "hcm", "dn"][(i + k) % 3], skills: [0, 1, 2, 3].map(n => ids[(k + n) % ids.length]),
+      title: { vi: (level === "intern" ? "Thực tập sinh – " : "") + vi, en: en + (level === "intern" ? " Intern" : "") }, company: { vi: "Công ty " + firm + " (mẫu)", en: firm + " Co. (sample)" } });
+  });
 });
 
 // ===== JS: DỮ LIỆU MẪU – CV tổng hợp (người giả, email @example.com) =====
@@ -2526,6 +2579,11 @@ function validateAnalyzeResponse(r, requestId) {
   }
   return { ok: errors.length === 0, errors, warnings };
 }
+function jobsToSend() {
+  if (CONFIG.DEMO_MODE) return JOBS;
+  const picked = S.industryHint !== "auto" ? rubricByKey(S.industryHint) : detectIndustry(S.masked ? S.masked.text : "", S.targetRole).rubric;
+  return JOBS.filter(j => picked.group && rubricByKey(j.industry).group === picked.group);
+}
 /** Tạo payload phân tích – CHỈ chứa văn bản đã che. */
 function buildAnalyzePayload() {
   const lockedRubrics = INDUSTRIES.map(r => ({ industryKey: r.industryKey, version: r.version, status: r.status,
@@ -2536,7 +2594,7 @@ function buildAnalyzePayload() {
     lockedRubrics,
     industryOptions: ALL_RUBRICS.map(r => ({ industryKey: r.industryKey, name: L(r.name), status: r.status })),
     cv: { text: S.masked ? S.masked.text : "", source: S.source, ocrUsed: !!S.ocrUsed },
-    jobs: JOBS.map(j => ({ id: j.id, title: L(j.title), industry: j.industry, requiredSkills: j.skills.map(id => skillLabel(rubricByKey(j.industry), id, S.lang)), level: j.level, location: L(LOC[j.loc]) }))
+    jobs: jobsToSend().map(j => ({ id: j.id, title: L(j.title), industry: j.industry, requiredSkills: j.skills.map(id => skillLabel(rubricByKey(j.industry), id, S.lang)), level: j.level, location: L(LOC[j.loc]) }))
   };
 }
 async function apiAnalyze(payload) {
@@ -2942,6 +3000,10 @@ async function startAnalysis() {
     await step(2, CONFIG.DEMO_MODE ? 500 : 150); current = 3;
     await step(3, CONFIG.DEMO_MODE ? 500 : 150); current = 4;
     await step(4, 250);
+    const have = new Set(resp.jobMatches.map(m => m.jobId));
+    const rest = JOBS.filter(j => !have.has(j.id));
+    if (rest.length) resp.jobMatches = resp.jobMatches.concat(DEMO_RESPONSE.build(Object.assign({}, payload, { industryHint: rubricByKey(resp.industry.detected) ? resp.industry.detected : "auto", jobs: rest })).jobMatches);
+    _jobShown = {};
     S.result = Object.assign({}, resp, { _meta: { createdAt: new Date().toISOString(), targetRole: payload.targetRole, ocrUsed: payload.cv.ocrUsed, warnings: v.warnings, saved: null, locale: payload.locale } });
     session.set("result", S.result);
     toast(t("an.done"), "ok");
@@ -3090,31 +3152,69 @@ function jobCard(job, match, opts) {
     match ? h("div", null,
       h("div", { class: "match" }, h("span", { class: "pct" }, fmtNum(match.matchScore) + "%"), h("div", { class: "bar-track", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(match.matchScore), "aria-label": t("jb.match") }, h("div", { class: "bar-fill", style: `width:${match.matchScore}%` }))),
       h("div", { class: "small muted" }, t("jb.match"))) : null,
-    h("div", { class: "tags" }, skillTags),
-    match && match.reasons.length ? h("div", { class: "small" }, h("strong", null, t("jb.reasons")), h("ul", { class: "mb-0" }, match.reasons.map(x => h("li", null, x)))) : null,
-    match && match.gaps.length ? h("div", { class: "small" }, h("strong", null, t("jb.gaps")), h("ul", { class: "mb-0" }, match.gaps.map(x => h("li", null, x)))) : null,
+    h("details", { class: "job-more" }, h("summary", { class: "small" }, S.lang === "en" ? "Skills and details" : "Kỹ năng và chi tiết"),
+      h("div", { class: "tags mt-2" }, skillTags),
+      match && match.reasons.length ? h("div", { class: "small mt-2" }, h("strong", null, t("jb.reasons")), h("ul", { class: "mb-0" }, match.reasons.map(x => h("li", null, x)))) : null,
+      match && match.gaps.length ? h("div", { class: "small mt-2" }, h("strong", null, t("jb.gaps")), h("ul", { class: "mb-0" }, match.gaps.map(x => h("li", null, x)))) : null),
     match ? aiLabel() : null,
     opts.date ? h("div", { class: "small muted" }, t("sv.at", { d: fmtDate(opts.date) })) : null,
     h("div", { class: "actions" }, actions, match ? h("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: () => openChat(t("chat.askJob", { t: L(job.title) })) }, icon("i-chat"), t("jb.askAi")) : null));
 }
+/** 0 = đúng ngành CV, 1 = ngành gần (cùng nhóm), 2 = không liên quan */
+function jobTier(job) {
+  const det = rubricByKey(S.result.industry.detected);
+  if (job.industry === S.result.industry.detected) return 0;
+  return det && det.group && rubricByKey(job.industry).group === det.group ? 1 : 2;
+}
+const JOB_PAGE = 9;
+let _jobShown = {};
 function renderJobs() {
   renderIndustrySelect();
   const q = ($("#jobSearch").value || "").trim().toLowerCase();
   const ind = $("#jobIndustry").value || "all";
   const sort = $("#jobSort").value;
+  const en = S.lang === "en";
   const matches = S.result ? Object.fromEntries(S.result.jobMatches.map(m => [m.jobId, m])) : {};
-  let list = JOBS.filter(j => {
+  const list = JOBS.filter(j => {
     if (ind !== "all" && j.industry !== ind) return false;
     if (!q) return true;
-    const hay = [L(j.title), L(j.company), L(LOC[j.loc]), ...j.skills.map(id => skillLabel(rubricByKey(j.industry), id, S.lang))].join(" ").toLowerCase();
+    const hay = [L(j.title), L(j.company), L(LOC[j.loc]), L(rubricByKey(j.industry).name), ...j.skills.map(id => skillLabel(rubricByKey(j.industry), id, S.lang))].join(" ").toLowerCase();
     return hay.includes(q) || stripDiacritics(hay).includes(stripDiacritics(q));
   });
   list.sort((a, b) => sort === "title" ? L(a.title).localeCompare(L(b.title), S.lang) : ((matches[b.id] || {}).matchScore || 0) - ((matches[a.id] || {}).matchScore || 0));
   $("#jobCount").textContent = t("jb.count", { n: list.length });
   const grid = $("#jobGrid");
-  const pre = S.result ? [] : [h("div", { style: "grid-column:1/-1" }, callout("", "i-info", h("p", null, t("jb.noAnalysis")), h("a", { class: "btn btn-sm btn-secondary", href: "#/upload" }, t("home.ctaMain"))))];
-  if (!list.length) grid.replaceChildren(...pre, h("div", { style: "grid-column:1/-1" }, emptyState(t("jb.empty"), "", t("jb.emptyCta"), () => { $("#jobSearch").value = ""; $("#jobIndustry").value = "all"; renderJobs(); })));
-  else grid.replaceChildren(...pre, ...list.map(j => jobCard(j, matches[j.id])));
+  const full = node => h("div", { style: "grid-column:1/-1" }, node);
+  const paged = (key, jobs, render) => {
+    const n = _jobShown[key] || JOB_PAGE;
+    const out = jobs.slice(0, n).map(render);
+    if (jobs.length > n) out.push(full(h("button", { type: "button", class: "btn btn-secondary", onclick: () => { _jobShown[key] = n + JOB_PAGE; renderJobs(); } }, (en ? "Show more" : "Xem thêm") + ` (${jobs.length - n})`)));
+    return out;
+  };
+  const card = j => jobCard(j, matches[j.id]);
+  const out = [];
+  const known = S.result && S.result.industry.detected !== UNKNOWN_RUBRIC.industryKey;
+  if (!list.length) out.push(full(emptyState(t("jb.empty"), "", t("jb.emptyCta"), () => { $("#jobSearch").value = ""; $("#jobIndustry").value = "all"; renderJobs(); })));
+  else if (!known) {
+    out.push(full(callout("", "i-info", h("p", null, S.result ? (en ? "Your industry wasn't identified. Pick it at step 1 to see matching jobs." : "Chưa xác định được ngành của CV. Hãy chọn ngành ở bước 1 để xem việc phù hợp.") : t("jb.noAnalysis")), h("a", { class: "btn btn-sm btn-secondary", href: "#/upload" }, t("home.ctaMain")))));
+    out.push(...paged("all", list, j => jobCard(j, null)));
+  } else {
+    const tiers = [0, 1, 2].map(n => list.filter(j => jobTier(j) === n));
+    const head = (cls, title, count, note) => full(h("div", { class: "tier-head " + cls }, h("h2", null, `${title} (${count})`), h("p", { class: "small muted mb-0" }, note)));
+    if (tiers[0].length) out.push(head("tier-match", en ? "✓ Matches your CV" : "✓ Phù hợp với CV của bạn", tiers[0].length, (en ? "Industry: " : "Ngành: ") + indName(S.result.industry.detected)), ...paged("t0", tiers[0], card));
+    if (tiers[1].length) out.push(head("tier-near", en ? "≈ Related fields" : "≈ Ngành gần, có thể cân nhắc", tiers[1].length, en ? "Same group, you may need extra skills." : "Cùng nhóm ngành, có thể cần bổ sung kỹ năng."), ...paged("t1", tiers[1], card));
+    if (tiers[2].length) {
+      const open = !!_jobShown.open || ind !== "all" || !!q;
+      const box = h("details", { class: "other-jobs", open: open ? "open" : null },
+        h("summary", null, (en ? "✕ Not related to your CV" : "✕ Không liên quan đến CV") + ` (${tiers[2].length})`),
+        h("div", { class: "other-list" }, paged("t2", tiers[2], j => h("div", { class: "other-row" },
+          h("div", null, h("strong", null, L(j.title)), h("div", { class: "small muted" }, `${L(rubricByKey(j.industry).name)} · ${L(j.company)} · ${L(LOC[j.loc])}`)),
+          jobStatus(j.id) ? h("span", { class: "tag" }, t("jb.status." + jobStatus(j.id))) : h("button", { type: "button", class: "btn btn-sm", onclick: () => setJobAction(j, "save") }, t("jb.save"))))));
+      box.addEventListener("toggle", () => { _jobShown.open = box.open; });
+      out.push(full(box));
+    }
+  }
+  grid.replaceChildren(...out);
   renderExternalLinks();
 }
 function renderExternalLinks() {
